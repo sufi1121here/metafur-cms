@@ -1,0 +1,57 @@
+import bcrypt from 'bcryptjs';
+import User from './models/User.js';
+import SiteContent from './models/SiteContent.js';
+import {
+  HERO_STATS,
+  ABOUT_STATS,
+  SERVICES,
+  TESTIMONIALS,
+  CASE_STUDIES,
+  BRAND_LOGOS,
+  BRAND_LOGOS_ROW2,
+  LOCATIONS,
+} from '../src/data/siteData.js';
+
+export async function ensureSeeded() {
+  const adminName = process.env.ADMIN_NAME || 'admin';
+  const adminEmail = (process.env.ADMIN_EMAIL || 'admin@devnest.co').toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD || 'admin';
+
+  const existingAdmin = await User.findOne({ role: 'admin' });
+  const passwordHash = await bcrypt.hash(adminPassword, 10);
+
+  if (!existingAdmin) {
+    await User.create({
+      name: adminName,
+      email: adminEmail,
+      passwordHash,
+      role: 'admin',
+    });
+    console.log(`Seeded admin user: ${adminName} (${adminEmail})`);
+  } else if (
+    existingAdmin.name !== adminName ||
+    existingAdmin.email !== adminEmail
+  ) {
+    existingAdmin.name = adminName;
+    existingAdmin.email = adminEmail;
+    existingAdmin.passwordHash = passwordHash;
+    await existingAdmin.save();
+    console.log(`Synced admin user: ${adminName} (${adminEmail})`);
+  }
+
+  const existingContent = await SiteContent.findOne({ key: 'main' });
+  if (!existingContent) {
+    await SiteContent.create({
+      key: 'main',
+      heroStats: HERO_STATS,
+      aboutStats: ABOUT_STATS,
+      services: SERVICES,
+      testimonials: TESTIMONIALS,
+      caseStudies: CASE_STUDIES,
+      brandLogos: BRAND_LOGOS,
+      brandLogosRow2: BRAND_LOGOS_ROW2,
+      locations: LOCATIONS,
+    });
+    console.log('Seeded initial SiteContent document');
+  }
+}

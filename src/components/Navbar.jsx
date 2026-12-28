@@ -68,7 +68,7 @@ export default function Navbar() {
           className="flex shrink-0 items-center outline-none focus:outline-none"
         >
           <img
-            src={content.settings?.logoLight || '/logo.png'}
+            src={content.settings?.logoLight || '/logo-dark.png'}
             alt="metafur"
             className="h-9 w-auto object-contain sm:h-11"
           />

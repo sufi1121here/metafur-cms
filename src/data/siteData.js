@@ -66,6 +66,8 @@ export const SERVICES = [
     title: 'Marketing',
     description:
       'Turn underperforming ad accounts into reliable revenue generators.',
+    pageDescription:
+      'At Metafur, we maximize every marketing rupee. We design performance-driven strategies that convert, whether scaling e-commerce or launching new products.',
     image:
       'https://framerusercontent.com/images/tFUJ2exuw4jRZJDsDCNbEs62Zug.jpg?width=1920&height=1080',
     tag: 'Performance & Paid Media',
@@ -83,6 +85,8 @@ export const SERVICES = [
     title: 'Branding',
     description:
       'Look, sound, and feel like the brand your customer already trusts.',
+    pageDescription:
+      "We don't just design logos; we shape identities that build trust and foster growth. Our team creates memorable brands that resonate with audiences.",
     image:
       'https://framerusercontent.com/images/9WyVsiUCEWjutIB45YX7q9CN5vM.jpg?width=1920&height=1080',
     tag: 'Identity & Positioning',
@@ -100,6 +104,8 @@ export const SERVICES = [
     title: 'Production',
     description:
       'Produce high-quality visuals that convince your audience to act.',
+    pageDescription:
+      'In a world of fast-scrolling, you need visuals that capture attention. We produce stunning product shots and polished videos that drive real results.',
     image:
       'https://framerusercontent.com/images/4Ww35mJUkAQ9otSiWhGg8Af9g.jpg?width=1920&height=1080',
     tag: 'Studio & Commercial',
@@ -116,6 +122,8 @@ export const SERVICES = [
     route: '/content-creation',
     title: 'Content Creation',
     description: 'Scroll-stopping content that feels native, not forced.',
+    pageDescription:
+      'We create scroll-stopping content tailored for each platform. From Reels to memes, we help build and engage your community with every post.',
     image:
       'https://framerusercontent.com/images/QgQk0pqkF8yDOpXVjuQ7u4SjPFk.jpg?width=1920&height=1080',
     tag: 'UGC & Social Growth',

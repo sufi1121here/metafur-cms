@@ -5,7 +5,7 @@ import { useContent } from '../context/ContentContext';
 
 const SERVICE_PAGE_COPY = {
   marketing:
-    'At Devnest, we maximize every marketing rupee. We design performance-driven strategies that convert, whether scaling e-commerce or launching new products.',
+    'At Metafur, we maximize every marketing rupee. We design performance-driven strategies that convert, whether scaling e-commerce or launching new products.',
   branding:
     "We don't just design logos; we shape identities that build trust and foster growth. Our team creates memorable brands that resonate with audiences.",
   production:

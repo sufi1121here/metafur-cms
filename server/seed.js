@@ -53,5 +53,23 @@ export async function ensureSeeded() {
       locations: LOCATIONS,
     });
     console.log('Seeded initial SiteContent document');
+  } else if (Array.isArray(existingContent.services)) {
+    // Backfill pageDescription onto existing DB services if missing
+    let changed = false;
+    const updatedServices = existingContent.services.map((svc) => {
+      if (!svc.pageDescription) {
+        const match = SERVICES.find((s) => s.id === svc.id);
+        if (match?.pageDescription) {
+          changed = true;
+          return { ...svc, pageDescription: match.pageDescription };
+        }
+      }
+      return svc;
+    });
+    if (changed) {
+      existingContent.services = updatedServices;
+      await existingContent.save();
+      console.log('Backfilled pageDescription into existing SiteContent.services');
+    }
   }
 }

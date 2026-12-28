@@ -26,6 +26,7 @@ router.put('/', requireAdmin, async (req, res) => {
       'services',
       'testimonials',
       'caseStudies',
+      'projectsOnly',
       'brandLogos',
       'brandLogosRow2',
       'locations',

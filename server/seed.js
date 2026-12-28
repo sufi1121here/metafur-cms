@@ -7,6 +7,7 @@ import {
   SERVICES,
   TESTIMONIALS,
   CASE_STUDIES,
+  PROJECTS_ONLY,
   BRAND_LOGOS,
   BRAND_LOGOS_ROW2,
   LOCATIONS,
@@ -48,6 +49,7 @@ export async function ensureSeeded() {
       services: SERVICES,
       testimonials: TESTIMONIALS,
       caseStudies: CASE_STUDIES,
+      projectsOnly: PROJECTS_ONLY,
       brandLogos: BRAND_LOGOS,
       brandLogosRow2: BRAND_LOGOS_ROW2,
       locations: LOCATIONS,
@@ -70,6 +72,30 @@ export async function ensureSeeded() {
       existingContent.services = updatedServices;
       await existingContent.save();
       console.log('Backfilled pageDescription into existing SiteContent.services');
+    }
+  }
+
+  // Ensure projectsOnly is populated and separated from shared caseStudies
+  if (existingContent) {
+    const projectOnlyIds = new Set(PROJECTS_ONLY.map((p) => p.id));
+    let changed = false;
+
+    if (!Array.isArray(existingContent.projectsOnly) || existingContent.projectsOnly.length === 0) {
+      existingContent.projectsOnly = PROJECTS_ONLY;
+      changed = true;
+    }
+    if (Array.isArray(existingContent.caseStudies)) {
+      const filtered = existingContent.caseStudies.filter(
+        (c) => !projectOnlyIds.has(c.id)
+      );
+      if (filtered.length !== existingContent.caseStudies.length) {
+        existingContent.caseStudies = filtered;
+        changed = true;
+      }
+    }
+    if (changed) {
+      await existingContent.save();
+      console.log('Synced shared caseStudies and projectsOnly in SiteContent');
     }
   }
 }

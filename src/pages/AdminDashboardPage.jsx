@@ -430,121 +430,257 @@ export default function AdminDashboardPage() {
 
         {/* CASE STUDIES TAB */}
         {tab === 'caseStudies' && (
-          <div className="mt-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-xl font-medium">Manage Case Studies</h2>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setDraft({
-                      ...draft,
-                      caseStudies: [
-                        ...draft.caseStudies,
-                        {
-                          id: `project-${Date.now()}`,
-                          title: 'New Project',
-                          category: 'Branding',
-                          bgColor: '#191C1B',
-                          image: '',
-                          summary: 'Project summary...',
-                          results: ['3x ROAS'],
-                        },
-                      ],
-                    })
-                  }
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs text-white hover:border-[#4dff00]"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>Add Project</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() => handleSave(['caseStudies'])}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#4dff00] px-5 py-2 text-xs font-semibold text-[#000000]"
-                >
-                  <Save className="h-3.5 w-3.5" />
-                  <span>{saving ? 'Saving...' : 'Publish Projects'}</span>
-                </button>
+          <div className="mt-6 space-y-10">
+            {/* Section 1: Case & Projects (Shared — Home & Projects Page) */}
+            <div className="space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-xl font-medium">
+                    Case &amp; Projects (Shared — Home &amp; Projects Page)
+                  </h2>
+                  <p className="text-xs text-white/60">
+                    These items appear on both the Home page Case Studies section and the /projects page.
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraft({
+                        ...draft,
+                        caseStudies: [
+                          ...draft.caseStudies,
+                          {
+                            id: `case-${Date.now()}`,
+                            title: 'New Shared Case',
+                            category: 'Branding',
+                            bgColor: '#191C1B',
+                            image: '',
+                            summary: 'Project summary...',
+                            results: ['3x ROAS'],
+                          },
+                        ],
+                      })
+                    }
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs text-white hover:border-[#4dff00]"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add Shared Case</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => handleSave(['caseStudies'])}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#4dff00] px-5 py-2 text-xs font-semibold text-[#000000]"
+                  >
+                    <Save className="h-3.5 w-3.5" />
+                    <span>{saving ? 'Saving...' : 'Publish Shared Cases'}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {draft.caseStudies.map((cs, idx) => (
+                  <div
+                    key={cs.id || idx}
+                    className="space-y-3 rounded-2xl border border-white/10 bg-[#0a0a0a] p-5"
+                  >
+                    <div className="flex items-center gap-2">
+                      <input
+                        value={cs.title}
+                        onChange={(e) => {
+                          const next = [...draft.caseStudies];
+                          next[idx] = { ...next[idx], title: e.target.value };
+                          setDraft({ ...draft, caseStudies: next });
+                        }}
+                        placeholder="Title"
+                        className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-sm font-semibold text-white outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = draft.caseStudies.filter(
+                            (_, i) => i !== idx
+                          );
+                          setDraft({ ...draft, caseStudies: next });
+                        }}
+                        className="cursor-pointer rounded-lg p-2 text-white/50 hover:bg-red-500/20 hover:text-red-400"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <input
+                        value={cs.category}
+                        onChange={(e) => {
+                          const next = [...draft.caseStudies];
+                          next[idx] = { ...next[idx], category: e.target.value };
+                          setDraft({ ...draft, caseStudies: next });
+                        }}
+                        placeholder="Category"
+                        className="rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white outline-none"
+                      />
+                      <input
+                        value={cs.bgColor}
+                        onChange={(e) => {
+                          const next = [...draft.caseStudies];
+                          next[idx] = { ...next[idx], bgColor: e.target.value };
+                          setDraft({ ...draft, caseStudies: next });
+                        }}
+                        placeholder="#3BA5E5"
+                        className="rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white outline-none"
+                      />
+                    </div>
+                    <input
+                      value={cs.image}
+                      onChange={(e) => {
+                        const next = [...draft.caseStudies];
+                        next[idx] = { ...next[idx], image: e.target.value };
+                        setDraft({ ...draft, caseStudies: next });
+                      }}
+                      placeholder="Image URL"
+                      className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white/75 outline-none"
+                    />
+                    <textarea
+                      rows={2}
+                      value={cs.summary}
+                      onChange={(e) => {
+                        const next = [...draft.caseStudies];
+                        next[idx] = { ...next[idx], summary: e.target.value };
+                        setDraft({ ...draft, caseStudies: next });
+                      }}
+                      placeholder="Summary"
+                      className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white outline-none"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {draft.caseStudies.map((cs, idx) => (
-                <div
-                  key={cs.id || idx}
-                  className="space-y-3 rounded-2xl border border-white/10 bg-[#0a0a0a] p-5"
-                >
-                  <div className="flex items-center gap-2">
-                    <input
-                      value={cs.title}
-                      onChange={(e) => {
-                        const next = [...draft.caseStudies];
-                        next[idx] = { ...next[idx], title: e.target.value };
-                        setDraft({ ...draft, caseStudies: next });
-                      }}
-                      placeholder="Title"
-                      className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-sm font-semibold text-white outline-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const next = draft.caseStudies.filter(
-                          (_, i) => i !== idx
-                        );
-                        setDraft({ ...draft, caseStudies: next });
-                      }}
-                      className="cursor-pointer rounded-lg p-2 text-white/50 hover:bg-red-500/20 hover:text-red-400"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <input
-                      value={cs.category}
-                      onChange={(e) => {
-                        const next = [...draft.caseStudies];
-                        next[idx] = { ...next[idx], category: e.target.value };
-                        setDraft({ ...draft, caseStudies: next });
-                      }}
-                      placeholder="Category"
-                      className="rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white outline-none"
-                    />
-                    <input
-                      value={cs.bgColor}
-                      onChange={(e) => {
-                        const next = [...draft.caseStudies];
-                        next[idx] = { ...next[idx], bgColor: e.target.value };
-                        setDraft({ ...draft, caseStudies: next });
-                      }}
-                      placeholder="#3BA5E5"
-                      className="rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white outline-none"
-                    />
-                  </div>
-                  <input
-                    value={cs.image}
-                    onChange={(e) => {
-                      const next = [...draft.caseStudies];
-                      next[idx] = { ...next[idx], image: e.target.value };
-                      setDraft({ ...draft, caseStudies: next });
-                    }}
-                    placeholder="Image URL"
-                    className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white/75 outline-none"
-                  />
-                  <textarea
-                    rows={2}
-                    value={cs.summary}
-                    onChange={(e) => {
-                      const next = [...draft.caseStudies];
-                      next[idx] = { ...next[idx], summary: e.target.value };
-                      setDraft({ ...draft, caseStudies: next });
-                    }}
-                    placeholder="Summary"
-                    className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white outline-none"
-                  />
+            {/* Section 2: Projects Page Only (/projects) */}
+            <div className="space-y-5 border-t border-white/10 pt-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-xl font-medium">
+                    Projects Page Only (/projects)
+                  </h2>
+                  <p className="text-xs text-white/60">
+                    These items appear only on the /projects page (not on Home).
+                  </p>
                 </div>
-              ))}
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraft({
+                        ...draft,
+                        projectsOnly: [
+                          ...(draft.projectsOnly || []),
+                          {
+                            id: `project-${Date.now()}`,
+                            title: 'New Project',
+                            category: 'Branding',
+                            bgColor: '#1a1a1a',
+                            image: '',
+                            summary: 'Project summary...',
+                            results: ['3x Brand Growth'],
+                          },
+                        ],
+                      })
+                    }
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs text-white hover:border-[#4dff00]"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add Project</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => handleSave(['projectsOnly'])}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#4dff00] px-5 py-2 text-xs font-semibold text-[#000000]"
+                  >
+                    <Save className="h-3.5 w-3.5" />
+                    <span>{saving ? 'Saving...' : 'Publish Projects Page'}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {(draft.projectsOnly || []).map((proj, idx) => (
+                  <div
+                    key={proj.id || idx}
+                    className="space-y-3 rounded-2xl border border-white/10 bg-[#0a0a0a] p-5"
+                  >
+                    <div className="flex items-center gap-2">
+                      <input
+                        value={proj.title}
+                        onChange={(e) => {
+                          const next = [...(draft.projectsOnly || [])];
+                          next[idx] = { ...next[idx], title: e.target.value };
+                          setDraft({ ...draft, projectsOnly: next });
+                        }}
+                        placeholder="Title"
+                        className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-sm font-semibold text-white outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = (draft.projectsOnly || []).filter(
+                            (_, i) => i !== idx
+                          );
+                          setDraft({ ...draft, projectsOnly: next });
+                        }}
+                        className="cursor-pointer rounded-lg p-2 text-white/50 hover:bg-red-500/20 hover:text-red-400"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <input
+                        value={proj.category}
+                        onChange={(e) => {
+                          const next = [...(draft.projectsOnly || [])];
+                          next[idx] = { ...next[idx], category: e.target.value };
+                          setDraft({ ...draft, projectsOnly: next });
+                        }}
+                        placeholder="Category"
+                        className="rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white outline-none"
+                      />
+                      <input
+                        value={proj.bgColor}
+                        onChange={(e) => {
+                          const next = [...(draft.projectsOnly || [])];
+                          next[idx] = { ...next[idx], bgColor: e.target.value };
+                          setDraft({ ...draft, projectsOnly: next });
+                        }}
+                        placeholder="#1a1a1a"
+                        className="rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white outline-none"
+                      />
+                    </div>
+                    <input
+                      value={proj.image}
+                      onChange={(e) => {
+                        const next = [...(draft.projectsOnly || [])];
+                        next[idx] = { ...next[idx], image: e.target.value };
+                        setDraft({ ...draft, projectsOnly: next });
+                      }}
+                      placeholder="Image URL"
+                      className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white/75 outline-none"
+                    />
+                    <textarea
+                      rows={2}
+                      value={proj.summary}
+                      onChange={(e) => {
+                        const next = [...(draft.projectsOnly || [])];
+                        next[idx] = { ...next[idx], summary: e.target.value };
+                        setDraft({ ...draft, projectsOnly: next });
+                      }}
+                      placeholder="Summary"
+                      className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white outline-none"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         )}
@@ -962,6 +1098,44 @@ export default function AdminDashboardPage() {
                       settings: {
                         ...draft.settings,
                         servicesPageSubtitle: e.target.value,
+                      },
+                    })
+                  }
+                  className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white outline-none focus:border-[#4dff00]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs text-white/70">
+                  /projects Page Heading
+                </label>
+                <input
+                  type="text"
+                  value={draft.settings?.projectsPageTitle || ''}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      settings: {
+                        ...draft.settings,
+                        projectsPageTitle: e.target.value,
+                      },
+                    })
+                  }
+                  className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-sm text-white outline-none focus:border-[#4dff00]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs text-white/70">
+                  /projects Page Subtitle
+                </label>
+                <textarea
+                  rows={3}
+                  value={draft.settings?.projectsPageSubtitle || ''}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      settings: {
+                        ...draft.settings,
+                        projectsPageSubtitle: e.target.value,
                       },
                     })
                   }

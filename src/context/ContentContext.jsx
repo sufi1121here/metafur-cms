@@ -5,6 +5,7 @@ import {
   SERVICES,
   TESTIMONIALS,
   CASE_STUDIES,
+  PROJECTS_ONLY,
   BRAND_LOGOS,
   BRAND_LOGOS_ROW2,
   LOCATIONS,
@@ -18,6 +19,9 @@ const DEFAULT_SETTINGS = {
   servicesPageTitle: 'Creative Solutions That Drive Real Growth',
   servicesPageSubtitle:
     'From strategy to execution, we offer full-scale services in marketing, content, branding, and production, built to amplify your brand and deliver measurable impact.',
+  projectsPageTitle: 'Work That Speaks for Itself',
+  projectsPageSubtitle:
+    "Bold identities. Strategic foundations. Unforgettable brands. Explore our work in shaping how the world sees you, and let's make your brand the next one they remember.",
 };
 
 const DEFAULT_CONTENT = {
@@ -26,6 +30,7 @@ const DEFAULT_CONTENT = {
   services: SERVICES,
   testimonials: TESTIMONIALS,
   caseStudies: CASE_STUDIES,
+  projectsOnly: PROJECTS_ONLY,
   brandLogos: BRAND_LOGOS,
   brandLogosRow2: BRAND_LOGOS_ROW2,
   locations: LOCATIONS,
@@ -60,6 +65,9 @@ export function ContentProvider({ children }) {
           caseStudies: data.caseStudies?.length
             ? data.caseStudies
             : CASE_STUDIES,
+          projectsOnly: data.projectsOnly?.length
+            ? data.projectsOnly
+            : PROJECTS_ONLY,
           brandLogos: data.brandLogos?.length ? data.brandLogos : BRAND_LOGOS,
           brandLogosRow2: data.brandLogosRow2?.length
             ? data.brandLogosRow2

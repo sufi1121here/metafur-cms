@@ -2,6 +2,7 @@ export const NAV_LINKS = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/#about' },
   { label: 'Services', path: '/services' },
+  { label: 'Projects', path: '/projects' },
 ];
 
 export const CLIENT_AVATARS = [
@@ -191,6 +192,53 @@ export const TESTIMONIALS = [
     role: 'Skincare Brand Owner',
     avatar:
       'https://framerusercontent.com/images/5aQXZnDBT20djWmeZSH53EnYbag.jpg?width=193&height=194',
+  },
+];
+
+export const PROJECTS_ONLY = [
+  {
+    id: 'star-spots',
+    title: 'Star Spots',
+    category: 'Branding',
+    bgColor: '#1a1a1a',
+    image:
+      'https://framerusercontent.com/images/XBQrUVKbqiksJjdqwzUMm60c1fo.png?width=2160&height=1304',
+    summary:
+      'Playful, bold skincare identity and packaging system built to stand out on social feeds and retail shelves.',
+    results: ['4.2x Social Engagement', '280% Launch Sell-Through', 'Gen-Z Brand Voice'],
+  },
+  {
+    id: 'ionz',
+    title: 'Ionz',
+    category: 'Branding',
+    bgColor: '#ff4f5a',
+    image:
+      'https://framerusercontent.com/images/LnL3WWdoFsSi7378DVSD2fSNGfY.jpg?width=2160&height=1304',
+    summary:
+      'Vibrant gradient visual identity and modern typography system engineered for instant brand recognition.',
+    results: ['3.5x Brand Recall', '190% D2C Growth', 'Full Design System'],
+  },
+  {
+    id: 'lumerve',
+    title: 'Lumerve',
+    category: 'Branding',
+    bgColor: '#2b1d12',
+    image:
+      'https://framerusercontent.com/images/nTtFHMCCE3znp81dl4zncrvzGBA.jpg?width=4500&height=2717',
+    summary:
+      'Luxury editorial brand identity and silk-inspired visual direction crafted for premium positioning.',
+    results: ['2.4x Higher AOV', 'Luxury Packaging Suite', 'Global Launch'],
+  },
+  {
+    id: 'sorevi',
+    title: 'Sorevi',
+    category: 'Branding',
+    bgColor: '#f59e0b',
+    image:
+      'https://framerusercontent.com/images/vovYZ3f8f8b82yFfMWhdhkl1M.jpg?width=4500&height=2717',
+    summary:
+      'Retro-modern expressive wordmark and vibrant color system designed to capture attention across digital channels.',
+    results: ['4.8x Ad CTR', '240% Community Growth', 'Custom Typography'],
   },
 ];
 

@@ -82,7 +82,7 @@ export default function CaseStudies() {
                 planning plus disciplined execution.
               </p>
               <Link
-                to="/contact"
+                to="/projects"
                 className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#4dff00] px-7 py-2.5 text-sm font-medium text-[#000000] transition-all duration-200 hover:bg-[#42db00]"
               >
                 <span>View More</span>

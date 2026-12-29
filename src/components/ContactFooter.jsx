@@ -1,6 +1,11 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
+import {
+  getCountries,
+  getCountryCallingCode,
+  isValidPhoneNumber,
+} from 'libphonenumber-js';
 import { useContent } from '../context/ContentContext';
 
 const SOCIAL_ICONS = [
@@ -30,43 +35,92 @@ export default function ContactFooter() {
   const { content } = useContent();
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [country, setCountry] = useState('');
+  const [phoneError, setPhoneError] = useState('');
   const [form, setForm] = useState({
     firstName: '',
     lastName: '',
     brandName: '',
     service: '',
     email: '',
-    phone: '+92 ',
+    phone: '',
     message: '',
   });
 
+  const countryOptions = useMemo(() => {
+    const regionNames =
+      typeof Intl !== 'undefined' && Intl.DisplayNames
+        ? new Intl.DisplayNames(['en'], { type: 'region' })
+        : null;
+    return getCountries()
+      .map((code) => ({
+        code,
+        dial: `+${getCountryCallingCode(code)}`,
+        name: regionNames?.of(code) || code,
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, []);
+
+  const handleCountryChange = (nextCode) => {
+    setCountry(nextCode);
+    setPhoneError('');
+    if (!nextCode) {
+      setForm((prev) => ({ ...prev, phone: '' }));
+      return;
+    }
+    const dial = `+${getCountryCallingCode(nextCode)}`;
+    setForm((prev) => ({
+      ...prev,
+      phone: `${dial} `,
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!country) {
+      setPhoneError('Please select a country code.');
+      return;
+    }
+    if (!isValidPhoneNumber(form.phone || '', country)) {
+      const selectedName =
+        countryOptions.find((c) => c.code === country)?.name || country;
+      setPhoneError(`Please enter a valid phone number for ${selectedName}.`);
+      return;
+    }
+    setPhoneError('');
     setSubmitting(true);
     try {
-      await fetch('/api/leads', {
+      const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        if (data.error) {
+          setPhoneError(data.error);
+          setSubmitting(false);
+          return;
+        }
+      }
     } catch {
       // Fallback gracefully if backend isn't running yet
-    } finally {
-      setSubmitting(false);
-      setSubmitted(true);
-      setTimeout(() => {
-        setSubmitted(false);
-        setForm({
-          firstName: '',
-          lastName: '',
-          brandName: '',
-          service: '',
-          email: '',
-          phone: '+92 ',
-          message: '',
-        });
-      }, 3000);
     }
+    setSubmitting(false);
+    setSubmitted(true);
+    setTimeout(() => {
+      setSubmitted(false);
+      setCountry('');
+      setForm({
+        firstName: '',
+        lastName: '',
+        brandName: '',
+        service: '',
+        email: '',
+        phone: '',
+        message: '',
+      });
+    }, 3000);
   };
 
   return (
@@ -201,20 +255,46 @@ export default function ContactFooter() {
                   <label className="mb-1 block text-xs font-medium text-[#33475b]">
                     Phone Number<span className="text-red-500">*</span>
                   </label>
-                  <div className="flex overflow-hidden rounded-sm border border-[#cbd6e2] bg-[#f5f8fa] focus-within:border-[#4dff00]">
-                    <span className="flex items-center border-r border-[#cbd6e2] px-2.5 text-[11px] font-medium text-[#33475b]">
-                      PK ▾
-                    </span>
+                  <div
+                    className={`flex overflow-hidden rounded-sm border bg-[#f5f8fa] focus-within:border-[#4dff00] ${
+                      phoneError ? 'border-red-500' : 'border-[#cbd6e2]'
+                    }`}
+                  >
+                    <select
+                      aria-label="Country code"
+                      required
+                      value={country}
+                      onChange={(e) => handleCountryChange(e.target.value)}
+                      className="max-w-[105px] cursor-pointer border-r border-[#cbd6e2] bg-transparent px-2 py-2 text-[11px] font-medium text-[#33475b] outline-none"
+                    >
+                      <option value="">Select</option>
+                      {countryOptions.map((c) => (
+                        <option key={c.code} value={c.code}>
+                          {c.code} ({c.dial}) {c.name}
+                        </option>
+                      ))}
+                    </select>
                     <input
                       type="tel"
                       required
                       value={form.phone}
-                      onChange={(e) =>
-                        setForm({ ...form, phone: e.target.value })
+                      onChange={(e) => {
+                        setPhoneError('');
+                        setForm({ ...form, phone: e.target.value });
+                      }}
+                      placeholder={
+                        country
+                          ? `+${getCountryCallingCode(country)} 300 1234567`
+                          : 'Phone Number'
                       }
                       className="w-full bg-transparent px-3 py-2 text-xs text-[#33475b] outline-none"
                     />
                   </div>
+                  {phoneError && (
+                    <p className="mt-1 text-[11px] text-red-600">
+                      {phoneError}
+                    </p>
+                  )}
                 </div>
 
                 <div>

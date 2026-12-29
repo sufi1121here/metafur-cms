@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { isValidPhoneNumber } from 'libphonenumber-js';
 import Lead from '../models/Lead.js';
 import { requireAdmin } from '../middleware/auth.js';
 
@@ -12,6 +13,10 @@ router.post('/', async (req, res) => {
 
     if (!firstName || !brandName || !service || !email || !phone || !message) {
       return res.status(400).json({ error: 'All required fields must be filled' });
+    }
+
+    if (!isValidPhoneNumber(phone)) {
+      return res.status(400).json({ error: 'Please enter a valid international phone number' });
     }
 
     const lead = await Lead.create({

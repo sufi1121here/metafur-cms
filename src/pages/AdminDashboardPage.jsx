@@ -552,6 +552,33 @@ export default function AdminDashboardPage() {
                       placeholder="Summary"
                       className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white outline-none"
                     />
+                    <div>
+                      <label className="mb-1 block text-[11px] text-white/60">
+                        Highlights / Results (comma-separated)
+                      </label>
+                      <input
+                        value={
+                          cs._resultsText !== undefined
+                            ? cs._resultsText
+                            : (cs.results || []).join(', ')
+                        }
+                        onChange={(e) => {
+                          const raw = e.target.value;
+                          const next = [...draft.caseStudies];
+                          next[idx] = {
+                            ...next[idx],
+                            _resultsText: raw,
+                            results: raw
+                              .split(',')
+                              .map((s) => s.trim())
+                              .filter(Boolean),
+                          };
+                          setDraft({ ...draft, caseStudies: next });
+                        }}
+                        placeholder="3.5x Brand Recall, 190% D2C Growth, Full Design System"
+                        className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-[#4dff00] outline-none focus:border-[#4dff00]"
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
@@ -678,6 +705,33 @@ export default function AdminDashboardPage() {
                       placeholder="Summary"
                       className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-white outline-none"
                     />
+                    <div>
+                      <label className="mb-1 block text-[11px] text-white/60">
+                        Highlights / Results (comma-separated)
+                      </label>
+                      <input
+                        value={
+                          proj._resultsText !== undefined
+                            ? proj._resultsText
+                            : (proj.results || []).join(', ')
+                        }
+                        onChange={(e) => {
+                          const raw = e.target.value;
+                          const next = [...(draft.projectsOnly || [])];
+                          next[idx] = {
+                            ...next[idx],
+                            _resultsText: raw,
+                            results: raw
+                              .split(',')
+                              .map((s) => s.trim())
+                              .filter(Boolean),
+                          };
+                          setDraft({ ...draft, projectsOnly: next });
+                        }}
+                        placeholder="3.5x Brand Recall, 190% D2C Growth, Full Design System"
+                        className="w-full rounded-lg border border-white/15 bg-[#000000] px-3 py-2 text-xs text-[#4dff00] outline-none focus:border-[#4dff00]"
+                      />
+                    </div>
                   </div>
                 ))}
               </div>

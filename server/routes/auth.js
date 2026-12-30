@@ -3,22 +3,35 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import { requireAdmin } from '../middleware/auth.js';
+import { createRateLimiter } from '../middleware/rateLimit.js';
 
 const router = Router();
+const loginLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 15,
+  message: 'Too many login attempts. Please wait 15 minutes and try again.',
+});
 
-router.post('/login', async (req, res) => {
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+router.post('/login', loginLimiter, async (req, res) => {
   try {
     const { email, password } = req.body;
-    const identifier = (email || '').trim().toLowerCase();
-    if (!identifier || !password) {
+    const identifier = String(email || '').trim().toLowerCase();
+    if (!identifier || !password || typeof password !== 'string') {
       return res
         .status(400)
         .json({ error: 'Username/email and password are required' });
     }
 
-    // Allow login via either email or admin username (name)
+    // Allow login via either email or exact admin username (regex-escaped)
     const user = await User.findOne({
-      $or: [{ email: identifier }, { name: new RegExp(`^${identifier}$`, 'i') }],
+      $or: [
+        { email: identifier },
+        { name: new RegExp(`^${escapeRegex(identifier)}$`, 'i') },
+      ],
     });
 
     if (!user || user.role !== 'admin') {

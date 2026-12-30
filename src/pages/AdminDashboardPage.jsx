@@ -86,7 +86,11 @@ export default function AdminDashboardPage() {
     try {
       const payload = {};
       fields.forEach((f) => {
-        payload[f] = draft[f];
+        if (f === 'caseStudies' || f === 'projectsOnly') {
+          payload[f] = (draft[f] || []).map(({ _resultsText, ...item }) => item);
+        } else {
+          payload[f] = draft[f];
+        }
       });
       await updateContent(payload, token);
       showToast('Changes published to MongoDB CMS!');

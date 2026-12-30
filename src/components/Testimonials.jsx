@@ -35,10 +35,6 @@ function TestimonialCard({ item }) {
 export default function Testimonials() {
   const { content } = useContent();
   const rowOne = [...content.testimonials, ...content.testimonials];
-  const rowTwo = [
-    ...[...content.testimonials].reverse(),
-    ...[...content.testimonials].reverse(),
-  ];
 
   return (
     <section className="overflow-hidden bg-white py-20 sm:py-24">

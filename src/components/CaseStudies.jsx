@@ -45,7 +45,7 @@ function CaseStudyCard({ project, onSelect }) {
 export default function CaseStudies() {
   const { content } = useContent();
   const [selected, setSelected] = useState(null);
-  const [voltic, nioracares, shilee, ten15, ...rest] = content.caseStudies;
+  const [voltic, nioracares, shilee, ten15] = content.caseStudies;
 
   return (
     <section id="projects" className="bg-white py-16 sm:py-24">

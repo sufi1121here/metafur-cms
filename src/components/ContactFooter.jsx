@@ -314,9 +314,10 @@ export default function ContactFooter() {
 
                 <button
                   type="submit"
-                  className="cursor-pointer rounded-sm bg-[#425b76] px-6 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#33475b]"
+                  disabled={submitting}
+                  className="cursor-pointer rounded-sm bg-[#425b76] px-6 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#33475b] disabled:opacity-60"
                 >
-                  Submit
+                  {submitting ? 'Submitting...' : 'Submit'}
                 </button>
               </form>
             )}
